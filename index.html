@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Polu Harivardhan Reddy | Business Analyst & Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d1117;
+  --ink2:#3a3f4a;
+  --ink3:#6b7280;
+  --cream:#f9f7f3;
+  --white:#ffffff;
+  --green:#1a6b3a;
+  --green-light:#e8f5ee;
+  --green-mid:#2d8653;
+  --amber:#b45309;
+  --amber-light:#fef3c7;
+  --border:#e5e0d8;
+  --card:#ffffff;
+  --font-display:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(249,247,243,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:var(--font-display);font-weight:800;font-size:1.1rem;color:var(--ink);letter-spacing:-0.02em}
+.nav-logo span{color:var(--green)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:0.875rem;font-weight:500;color:var(--ink2);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--green)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:80px 2rem 4rem;background:var(--cream);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(26,107,58,0.07) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green-light);color:var(--green);font-size:0.8rem;font-weight:600;padding:6px 14px;border-radius:100px;margin-bottom:1.5rem;letter-spacing:0.04em;text-transform:uppercase}
+.hero-badge::before{content:'';width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.5rem,5vw,3.8rem);line-height:1.05;letter-spacing:-0.03em;color:var(--ink);margin-bottom:1.5rem}
+h1 .accent{color:var(--green)}
+.hero-sub{font-size:1.05rem;color:var(--ink2);line-height:1.8;margin-bottom:2rem;max-width:480px}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;font-family:var(--font-body);font-size:0.9rem;font-weight:500;cursor:pointer;text-decoration:none;transition:all .2s;border:none}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-mid);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--border)}
+.btn-outline:hover{border-color:var(--green);color:var(--green)}
+.hero-right{display:flex;flex-direction:column;gap:1rem}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;animation:slideIn .6s ease both}
+.stat-card:nth-child(2){animation-delay:.1s;margin-left:2rem}
+.stat-card:nth-child(3){animation-delay:.2s}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.stat-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.stat-icon.green{background:var(--green-light)}
+.stat-icon.amber{background:var(--amber-light)}
+.stat-num{font-family:var(--font-display);font-weight:800;font-size:1.5rem;color:var(--ink);line-height:1}
+.stat-label{font-size:0.8rem;color:var(--ink3);margin-top:2px}
+
+/* SECTIONS */
+section{padding:5rem 2rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-tag{font-size:0.75rem;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.75rem}
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-0.02em;color:var(--ink);margin-bottom:2.5rem}
+
+/* SKILLS */
+#skills{background:var(--white)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.skill-block{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.skill-block-title{font-family:var(--font-display);font-weight:700;font-size:0.95rem;color:var(--ink);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.skill-block-title .dot{width:8px;height:8px;background:var(--green);border-radius:50%;flex-shrink:0}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:0.8rem;font-weight:500;padding:5px 12px;border-radius:6px;background:var(--white);border:1px solid var(--border);color:var(--ink2)}
+.tag.green{background:var(--green-light);border-color:rgba(26,107,58,0.2);color:var(--green)}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:1.5rem}
+.exp-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.exp-card:hover{border-color:var(--green);transform:translateY(-2px)}
+.exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green);border-radius:4px 0 0 4px}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;gap:1rem;flex-wrap:wrap}
+.exp-title{font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--ink)}
+.exp-date{font-size:0.8rem;font-weight:500;color:var(--green);background:var(--green-light);padding:4px 12px;border-radius:100px;white-space:nowrap}
+.exp-company{font-size:0.9rem;color:var(--ink3);margin-bottom:1rem}
+.exp-company strong{color:var(--ink2)}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.exp-bullets li{font-size:0.9rem;color:var(--ink2);padding-left:1.2rem;position:relative;line-height:1.6}
+.exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--green);font-size:0.75rem;top:3px}
+
+/* PROJECTS */
+#projects{background:var(--white)}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.proj-card{background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:1.75rem;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.proj-card:hover{border-color:var(--green);transform:translateY(-2px)}
+.proj-label{font-size:0.75rem;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.75rem}
+.proj-card h3{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:0.75rem;line-height:1.3}
+.proj-card p{font-size:0.875rem;color:var(--ink2);line-height:1.7;flex:1;margin-bottom:1.25rem}
+.proj-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem}
+.proj-stack span{font-size:0.75rem;font-weight:500;padding:3px 10px;border-radius:4px;background:var(--white);border:1px solid var(--border);color:var(--ink3)}
+.proj-link{display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;font-weight:500;color:var(--green);text-decoration:none;margin-top:auto}
+.proj-link:hover{text-decoration:underline}
+
+/* ACHIEVEMENTS */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.ach-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.ach-icon{font-size:1.8rem;margin-bottom:0.75rem}
+.ach-card h3{font-family:var(--font-display);font-weight:700;font-size:0.95rem;color:var(--ink);margin-bottom:0.4rem}
+.ach-card p{font-size:0.83rem;color:var(--ink3);line-height:1.6}
+
+/* EDUCATION */
+#education{background:var(--white)}
+.edu-card{background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:2rem;display:flex;gap:2rem;align-items:flex-start}
+.edu-year{font-family:var(--font-display);font-weight:800;font-size:0.8rem;color:var(--green);text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;margin-top:4px}
+.edu-content h3{font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--ink);margin-bottom:0.25rem}
+.edu-content .school{color:var(--ink3);font-size:0.9rem;margin-bottom:0.75rem}
+.edu-content .cgpa{display:inline-block;background:var(--green-light);color:var(--green);font-size:0.8rem;font-weight:600;padding:4px 12px;border-radius:100px;margin-bottom:0.75rem}
+.courses{font-size:0.83rem;color:var(--ink3);line-height:1.8}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.contact-text p{font-size:1rem;color:var(--ink2);line-height:1.8;margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.contact-link{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--white);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.contact-link:hover{border-color:var(--green);transform:translateX(4px)}
+.contact-link-icon{width:36px;height:36px;background:var(--green-light);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--green);font-size:1rem;flex-shrink:0}
+.contact-link-text{font-size:0.85rem}
+.contact-link-label{font-weight:500;color:var(--ink);font-size:0.9rem}
+.contact-right{background:var(--green);border-radius:20px;padding:2.5rem;color:#fff}
+.contact-right h3{font-family:var(--font-display);font-weight:700;font-size:1.4rem;margin-bottom:0.75rem;color:#fff}
+.contact-right p{font-size:0.9rem;opacity:0.85;line-height:1.8;margin-bottom:1.5rem}
+.open-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:0.85rem;font-weight:500;padding:8px 16px;border-radius:100px}
+.open-badge::before{content:'';width:8px;height:8px;background:#4ade80;border-radius:50%;animation:pulse 2s infinite}
+
+/* FOOTER */
+footer{background:var(--ink);color:#9ca3af;text-align:center;padding:2rem;font-size:0.85rem}
+footer strong{color:#fff;font-family:var(--font-display)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero-inner,.contact-grid{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .edu-card{flex-direction:column;gap:0.5rem}
+  nav .nav-links{display:none}
+}
+
+/* FADE IN */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">hari<span>.</span>dev</div>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-primary" href="mailto:poluharivadhan@gmail.com">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">Open to opportunities · 2026 Batch</div>
+      <h1>Polu<br/><span class="accent">Harivardhan</span><br/>Reddy</h1>
+      <p class="hero-sub">Business Analyst & Full Stack Developer passionate about turning raw data into decisions — advanced SQL, dashboard design, and backend engineering.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="mailto:poluharivadhan@gmail.com">Get in touch →</a>
+        <a class="btn btn-outline" href="https://linkedin.com/in/poluhari" target="_blank">LinkedIn</a>
+        <a class="btn btn-outline" href="https://github.com/POLU20" target="_blank">GitHub</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-card">
+        <div class="stat-icon green">📊</div>
+        <div>
+          <div class="stat-num">300+</div>
+          <div class="stat-label">DSA Problems Solved</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber">🏆</div>
+        <div>
+          <div class="stat-num">Top 5%</div>
+          <div class="stat-label">HackerRank SQL · 3,000+ participants</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">🎓</div>
+        <div>
+          <div class="stat-num">8.5 / 10</div>
+          <div class="stat-label">B.Tech CGPA · AI & ML</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber">🥈</div>
+        <div>
+          <div class="stat-num">Rank 2</div>
+          <div class="stat-label">College Coding Contest · 3,000+ participants</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner fade-up">
+    <div class="section-tag">What I work with</div>
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="skill-block-title"><span class="dot"></span>Data & Analytics</div>
+        <div class="skill-tags">
+          <span class="tag green">Advanced SQL</span>
+          <span class="tag green">Google Sheets</span>
+          <span class="tag green">Microsoft Excel</span>
+          <span class="tag green">Power BI</span>
+          <span class="tag green">Google Data Studio</span>
+          <span class="tag">Apps Script</span>
+          <span class="tag">Power Query</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title"><span class="dot"></span>Backend & APIs</div>
+        <div class="skill-tags">
+          <span class="tag green">Node.js</span>
+          <span class="tag green">REST APIs</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Express.js</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">JavaMail API</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title"><span class="dot"></span>Databases</div>
+        <div class="skill-tags">
+          <span class="tag green">PostgreSQL</span>
+          <span class="tag green">MySQL</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Query Optimization</span>
+          <span class="tag">Indexing</span>
+          <span class="tag">Schema Design</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title"><span class="dot"></span>Languages & Tools</div>
+        <div class="skill-tags">
+          <span class="tag green">Python</span>
+          <span class="tag green">Java</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Git</span>
+          <span class="tag">Linux</span>
+          <span class="tag">AWS EC2/S3</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner fade-up">
+    <div class="section-tag">Where I've worked</div>
+    <h2>Experience</h2>
+    <div class="exp-list">
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">Business / Data Analyst Intern</div>
+          <div class="exp-date">Feb 2025 – Apr 2025</div>
+        </div>
+        <div class="exp-company"><strong>Corizo</strong> · Remote</div>
+        <ul class="exp-bullets">
+          <li>Prepared daily, weekly, and monthly business reports by querying structured datasets using advanced SQL — tracked KPIs across sales funnels and flagged anomalies within 24-hour SLA.</li>
+          <li>Built automated Google Sheets dashboards using Apps Script to replace manual reporting workflows, saving approximately 5+ hours of analyst time per week.</li>
+          <li>Conducted database health checks — identified and resolved 1,200+ duplicate and null records across 3 operational tables, improving data reliability for downstream reporting.</li>
+          <li>Created interactive Power BI dashboards with drill-downs, translating raw operational data into week-over-week KPI reports for non-technical stakeholders.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">Full Stack Developer Intern</div>
+          <div class="exp-date">Jul 2025 – Dec 2025</div>
+        </div>
+        <div class="exp-company"><strong>Wipro Digital</strong> · Guntur, AP</div>
+        <ul class="exp-bullets">
+          <li>Owned backend services end-to-end (Node.js, REST APIs) — implemented features, resolved bugs, and monitored production systems through log pipelines and observability dashboards.</li>
+          <li>Containerized microservices using Docker and integrated CI/CD pipelines, reducing environment discrepancies between development and staging by 80%.</li>
+          <li>Optimized PostgreSQL query performance for reporting modules, reducing dashboard load times on datasets exceeding 100K rows through strategic indexing and query restructuring.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner fade-up">
+    <div class="section-tag">What I've built</div>
+    <h2>Projects</h2>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-label">Analytics · Data Pipeline</div>
+        <h3>Business Analytics & Log Reporting Platform</h3>
+        <p>End-to-end data pipeline ingesting 50,000+ log records with cleaning, deduplication, and partitioning. Reduced query complexity from O(n²) to O(n log n). Interactive Power BI dashboards with week-over-week KPI reports.</p>
+        <div class="proj-stack">
+          <span>Python</span><span>PostgreSQL</span><span>Power BI</span><span>REST APIs</span>
+        </div>
+        <a class="proj-link" href="https://github.com/POLU20" target="_blank">View on GitHub →</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-label">Backend · Reporting</div>
+        <h3>E-Commerce Data Backend & Reporting System</h3>
+        <p>Normalized relational database schema for 10,000+ records. Optimized SQL queries cut response time by 30%. Google Sheets reporting layer with Apps Script auto-refresh — replaced 3 hours of manual data entry daily.</p>
+        <div class="proj-stack">
+          <span>Node.js</span><span>MySQL</span><span>Google Sheets</span><span>Apps Script</span>
+        </div>
+        <a class="proj-link" href="https://github.com/POLU20" target="_blank">View on GitHub →</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-label">Automation · Full Stack</div>
+        <h3>Intelligent Task & Deadline Tracker</h3>
+        <p>Automated email reminder system using Spring Scheduler + JavaMail API — fires alerts every 15 minutes when deadlines are under 2 hours. Google Sheets sync with auto-generated daily summary reports.</p>
+        <div class="proj-stack">
+          <span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Apps Script</span>
+        </div>
+        <a class="proj-link" href="https://github.com/POLU20" target="_blank">View on GitHub →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-inner fade-up">
+    <div class="section-tag">Recognition</div>
+    <h2>Achievements & Certifications</h2>
+    <div class="ach-grid">
+      <div class="ach-card">
+        <div class="ach-icon">🥈</div>
+        <h3>Top 2nd — College Coding Contest</h3>
+        <p>Ranked 2nd out of 3,000+ participants at KITS College. Solved problems in Data Structures, Graphs, and Dynamic Programming under time constraints.</p>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">📈</div>
+        <h3>Top 5% — SQL HackerRank 2024</h3>
+        <p>Ranked in top 150 of 3,000+ global participants. Tested on advanced SQL: window functions, CTEs, joins, aggregations, and query optimization.</p>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">💻</div>
+        <h3>300+ DSA Problems</h3>
+        <p>Active on LeetCode and HackerRank. Consistent problem solver across Arrays, Trees, Graphs, DP, and Sliding Window patterns.</p>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">☁️</div>
+        <h3>AWS Cloud Fundamentals</h3>
+        <p>Certified with hands-on knowledge of EC2, S3, Lambda, and cloud deployment workflows and best practices.</p>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">🏅</div>
+        <h3>Full Stack Certification — Wipro Digital</h3>
+        <p>Certified in scalable backend architecture, REST API design, and agile delivery practices through Wipro Digital training program.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner fade-up">
+    <div class="section-tag">Academic background</div>
+    <h2>Education</h2>
+    <div class="edu-card">
+      <div class="edu-year">2022 – 2026</div>
+      <div class="edu-content">
+        <h3>B.Tech — Artificial Intelligence & Machine Learning</h3>
+        <div class="school">KKR & KSR Institute of Technology and Sciences · Guntur, Andhra Pradesh</div>
+        <div class="cgpa">CGPA: 8.5 / 10</div>
+        <div class="courses"><strong>Relevant Coursework:</strong> Database Management Systems · Data Structures & Algorithms · Statistics & Probability · Business Intelligence · Operating Systems · Computer Networks · Linear Algebra & Optimization</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner fade-up">
+    <div class="section-tag">Let's connect</div>
+    <h2>Get in Touch</h2>
+    <div class="contact-grid">
+      <div>
+        <p>I'm actively looking for Business Analyst, Data Analyst, and SDE roles starting 2026. Feel free to reach out — I respond within 24 hours.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:poluharivadhan@gmail.com">
+            <div class="contact-link-icon">✉</div>
+            <div class="contact-link-text">
+              <div class="contact-link-label">poluharivadhan@gmail.com</div>
+              <div style="font-size:0.78rem;color:var(--ink3)">Best way to reach me</div>
+            </div>
+          </a>
+          <a class="contact-link" href="https://linkedin.com/in/poluhari" target="_blank">
+            <div class="contact-link-icon">in</div>
+            <div class="contact-link-text">
+              <div class="contact-link-label">linkedin.com/in/poluhari</div>
+              <div style="font-size:0.78rem;color:var(--ink3)">Connect professionally</div>
+            </div>
+          </a>
+          <a class="contact-link" href="https://github.com/POLU20" target="_blank">
+            <div class="contact-link-icon">&#60;/&#62;</div>
+            <div class="contact-link-text">
+              <div class="contact-link-label">github.com/POLU20</div>
+              <div style="font-size:0.78rem;color:var(--ink3)">Check out my projects</div>
+            </div>
+          </a>
+          <a class="contact-link" href="tel:+918919627873">
+            <div class="contact-link-icon">📞</div>
+            <div class="contact-link-text">
+              <div class="contact-link-label">+91 89196 27873</div>
+              <div style="font-size:0.78rem;color:var(--ink3)">Andhra Pradesh, India</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <h3>Currently open to work</h3>
+        <p>Looking for Business Analyst, Data Analyst, or Junior SDE roles. Available from May 2026. Open to both on-site and remote opportunities across India.</p>
+        <div class="open-badge">Available · May 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built by <strong>Polu Harivardhan Reddy</strong> · 2026</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
